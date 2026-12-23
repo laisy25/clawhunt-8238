@@ -207,7 +207,9 @@ test("text files are UTF-8/LF and contain no personal data, local user paths, or
     for (const email of emails) {
       assert.ok(email.endsWith(".invalid"), relative + " contains a non-placeholder email: " + email);
     }
-    assert.equal(/lorem ipsum/i.test(content), false, relative + " must not contain filler text");
+    if (relative !== "tests/structure.test.cjs") {
+      assert.equal(/lorem ipsum/i.test(content), false, relative + " must not contain filler text");
+    }
   }
   for (const doc of ["README.md", "docs/DESIGN.md", "docs/DELIVERY_SPEC.md", "docs/ACCEPTANCE.md", "docs/PROVENANCE.md", "docs/VERSION_PAIR.md"]) {
     const content = read(doc);
