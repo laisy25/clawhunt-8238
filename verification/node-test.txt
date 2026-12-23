@@ -1,0 +1,43 @@
+Echo Lighthouse B3-01 — Node test evidence
+Node.js v24.14.0 | 2026-12-23T09:13:51.729Z
+Command: npm test (node --test tests/core.test.cjs tests/structure.test.cjs)
+
+
+> echo-lighthouse-b3-01@0.2.0 test
+> node --test tests/core.test.cjs tests/structure.test.cjs
+
+✔ v0.1: rotation and reflection laws (1.1123ms)
+✔ v0.1: straight beam reaches a matching target (1.2461ms)
+✔ v0.1: wall stops a beam before the target (0.2013ms)
+✔ v0.1: slash mirror turns east into north (0.5574ms)
+✔ v0.1: a source blocks another beam and is not a target (0.1969ms)
+✔ v0.1: duplicate or out-of-bounds tiles are rejected (0.2037ms)
+✔ v0.1: every shipped level validates, is solvable, and par equals the shortest path (0.7016ms)
+✔ v0.2: rotation and reflection laws (0.1438ms)
+✔ v0.2: straight beam reaches a matching target (0.6604ms)
+✔ v0.2: wall stops a beam before the target (0.236ms)
+✔ v0.2: slash mirror turns east into north (0.4962ms)
+✔ v0.2: a source blocks another beam and is not a target (0.1294ms)
+✔ v0.2: duplicate or out-of-bounds tiles are rejected (0.1152ms)
+✔ v0.2: every shipped level validates, is solvable, and par equals the shortest path (2.749ms)
+✔ v0.2: color must match, and v0.1 ignores color by design (0.2041ms)
+✔ v0.2: two beams cross geometrically without interfering (0.4166ms)
+✔ version pair: first three level geometries match, with colors added in v0.2 (0.3921ms)
+✔ v0.2 new levels use both channels and have distinct ids (0.2687ms)
+✔ required deliverable files are present with expected roles (9.4287ms)
+✔ all local HTML resources and links resolve; no remote page assets (8.1496ms)
+✔ CSS and player scripts have no remote imports, network calls, or frameworks (4.3539ms)
+✔ license, provenance, and version documents contain the required statements (1.2339ms)
+✔ inventory states the exact available quantity and matches the delivery docs (1.7695ms)
+✔ manifest covers every core file, hashes match, and runtime evidence is excluded by design (22.361ms)
+✔ Git history includes both version tags and at least two commits (284.3876ms)
+✔ text files are UTF-8/LF and contain no personal data, local user paths, or placeholders (18.0028ms)
+✔ version pair inventory and level counts agree with the source data (2.2685ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 486.8002
