@@ -193,8 +193,13 @@ test("Git history includes both version tags and at least two commits", () => {
   const commits = execFileSync("git", ["-C", ROOT, "rev-list", "--count", "HEAD"], { encoding: "utf8" }).trim();
   assert.ok(Number(commits) >= 2, "history contains v0.1 and v0.2 commits");
   const status = execFileSync("git", ["-C", ROOT, "status", "--porcelain"], { encoding: "utf8" }).trim();
-  assert.equal(status.split(/\r?\n/).filter((line) => line && !line.includes("release/")).length, 0,
-    "tracked delivery files are committed (release output is ignored)");
+  const meaningfulStatus = status.split(/\r?\n/).filter(Boolean).map((line) => line.slice(3)).filter((file) => {
+    if (file.startsWith("release/")) return false;
+    if (file.startsWith("verification/") && !file.startsWith("verification/README.md")) return false;
+    return true;
+  });
+  assert.deepEqual(meaningfulStatus, [],
+    "tracked source/docs/tests/tools are committed (runtime evidence and release output may change)");
 });
 
 test("text files are UTF-8/LF and contain no personal data, local user paths, or placeholders", () => {

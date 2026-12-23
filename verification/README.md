@@ -7,6 +7,7 @@
 | 文件 | 生成者 | 内容 |
 | --- | --- | --- |
 | `browser-smoke.json` | `npm run test:browser`（`tools/browser-smoke.cjs`） | 浏览器版本、9 个版本关卡逐关结果、v0.2 键盘检查、390×844 响应式检查、控制台/HTTP/外部请求检查、请求主机列表 |
+| `node-test.txt` | `npm test` 的完整输出留档 | 27 项 Node 断言（18 项规则/关卡 + 9 项结构、来源、可用量、清单）与运行环境 |
 | `screenshots/v0.1-level3-solved.png` | 同上 | v0.1 第 3 关通关时的 1440×1200 桌面视口渲染 |
 | `screenshots/v0.2-level4-solved.png` | 同上 | v0.2 第 4 关（首次出现双色）通关渲染 |
 | `screenshots/v0.2-level6-solved.png` | 同上 | v0.2 第 6 关（三光源/三信标/六镜）通关渲染 |

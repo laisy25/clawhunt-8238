@@ -40,7 +40,7 @@ npm run test:all      # 以上两项
 
 - 预期规则结果：两个版本的全部关卡均通过校验；所有关卡最短步数等于 `par`；颜色不匹配的光束不点亮信标；v0.1 的单通道行为与 v0.2 的双通道门控均有断言。
 - 预期浏览器结果：v0.1 三关、v0.2 六关全部通过真实鼠标点击完成，且 v0.2 的键盘选择/旋转/重置/前进/音效切换均生效；控制台无错误、请求全部为本机资源。
-- 证据文件：`verification/browser-smoke.json`（机器可读）与 `verification/screenshots/*.png`（人工可看）。
+- 证据文件：`verification/node-test.txt`（Node 断言留档）与 `verification/browser-smoke.json`（机器可读），`verification/screenshots/*.png`（人工可看）。
 
 ## 当前完成度与中标后工作
 

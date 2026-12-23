@@ -43,7 +43,7 @@
   - `docs/DESIGN.md`：目标、核心规则、反射表、关卡对象格式、关卡表（9 个实例）、模块 API、数据流、视觉/声音、可访问性、已知边界。
   - `docs/VERSION_PAIR.md`：v0.1 → v0.2 的契约、行为差异、评测探针与反例边界。
 - **结构与格式：** `docs/DELIVERY_SPEC.md` 第 2、3 节；四类文本（页面/规则/关卡/文档）均为纯文本格式，文件数、编码和运行方式可直接复核。
-- **证据：** `verification/browser-smoke.json`、`verification/screenshots/v0.1-level3-solved.png`、`v0.2-level4-solved.png`、`v0.2-level6-solved.png`、`v0.2-mobile.png`；生成方式见 `verification/README.md`。
+- **证据：** `verification/node-test.txt`、`verification/browser-smoke.json`、`verification/screenshots/v0.1-level3-solved.png`、`v0.2-level4-solved.png`、`v0.2-level6-solved.png`、`v0.2-mobile.png`；生成方式见 `verification/README.md`。
 
 ### 标准 3：「写明可供量。」
 
