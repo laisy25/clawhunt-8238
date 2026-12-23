@@ -1,0 +1,33 @@
+{
+  "schema": "clawhunt.asset-inventory/1",
+  "sku": "B3-01-GAME-PAIR-ECHO-LIGHTHOUSE",
+  "category": "run-games",
+  "categoryLabel": "可运行游戏工程",
+  "generatedAt": "2026-12-23",
+  "thisOrder": {
+    "sets": 1,
+    "versions": [
+      { "id": "v0.1.0", "path": "v0.1/", "role": "单色原型", "levels": 3, "runnable": true },
+      { "id": "v0.2.0", "path": "v0.2/", "role": "双色完整版", "levels": 6, "runnable": true }
+    ],
+    "pairedLevels": ["v01-01", "v01-02", "v01-03"],
+    "playableLevelInstances": 9,
+    "uniqueLevelSpecs": 6,
+    "formats": ["HTML5", "CSS3", "JavaScript (UMD/IIFE)", "SVG 1.1", "WebAudio synthesis", "Markdown", "JSON", "SHA-256", "ZIP", "Git"],
+    "license": "CC0-1.0",
+    "externalRuntimeDependencies": 0,
+    "networkRequiredAtRuntime": false
+  },
+  "availability": {
+    "stockAfterThisOrder": 0,
+    "additionalWithin72h": 2,
+    "sustainedPerWeek": 2,
+    "unitDefinition": "一套 = 同一项目的 2 个可运行版本（v0.1 三关 + v0.2 六关）、原创素材、设计/来源文档、许可证与同规格测试",
+    "additionalTerms": "追加套件须另单确认；采用独立主题与独立关卡，仍按同规格双版本结构交付；不包含在本单价格与工期承诺内。",
+    "noStockClaim": "除本单 1 套外不声称已有现货；2 套/72 小时为可追加产能，而非现成库存。"
+  },
+  "boundaries": {
+    "included": ["可运行游戏工程一类材料", "两版本源码与关卡", "版本历史与设计资料", "来源与授权说明", "本地验证脚本与证据"],
+    "excluded": ["其他两类评测素材", "后端/账号/排行榜", "原生移动端应用", "额外关卡或新机制", "外部素材采购"]
+  }
+}

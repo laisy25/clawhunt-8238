@@ -1,0 +1,134 @@
+{
+  "suite": "echo-lighthouse-browser-smoke",
+  "generatedAt": "2026-12-23T09:07:49.953Z",
+  "browser": "Chrome/159.0.8154.113",
+  "server": "local static server on 127.0.0.1 (ephemeral port)",
+  "checks": {
+    "v0.1": {
+      "levels": [
+        {
+          "id": "v01-01",
+          "name": "初光",
+          "par": 1,
+          "moves": 1,
+          "targetCount": 1,
+          "beams": 1,
+          "solved": true,
+          "banner": true
+        },
+        {
+          "id": "v01-02",
+          "name": "两次转身",
+          "par": 2,
+          "moves": 2,
+          "targetCount": 1,
+          "beams": 1,
+          "solved": true,
+          "banner": true
+        },
+        {
+          "id": "v01-03",
+          "name": "三折潮线",
+          "par": 3,
+          "moves": 3,
+          "targetCount": 1,
+          "beams": 1,
+          "solved": true,
+          "banner": true
+        }
+      ]
+    },
+    "v0.2": {
+      "levels": [
+        {
+          "id": "v01-01",
+          "name": "初光",
+          "par": 1,
+          "moves": 1,
+          "targetCount": 1,
+          "beams": 1,
+          "solved": true,
+          "banner": true
+        },
+        {
+          "id": "v01-02",
+          "name": "两次转身",
+          "par": 2,
+          "moves": 2,
+          "targetCount": 1,
+          "beams": 1,
+          "solved": true,
+          "banner": true
+        },
+        {
+          "id": "v01-03",
+          "name": "三折潮线",
+          "par": 3,
+          "moves": 3,
+          "targetCount": 1,
+          "beams": 1,
+          "solved": true,
+          "banner": true
+        },
+        {
+          "id": "v02-01",
+          "name": "双色入港",
+          "par": 1,
+          "moves": 1,
+          "targetCount": 2,
+          "beams": 2,
+          "solved": true,
+          "banner": true
+        },
+        {
+          "id": "v02-02",
+          "name": "交错暗流",
+          "par": 2,
+          "moves": 2,
+          "targetCount": 2,
+          "beams": 2,
+          "solved": true,
+          "banner": true
+        },
+        {
+          "id": "v02-03",
+          "name": "三塔合鸣",
+          "par": 4,
+          "moves": 4,
+          "targetCount": 3,
+          "beams": 3,
+          "solved": true,
+          "banner": true
+        }
+      ],
+      "keyboard": {
+        "arrowSelection": true,
+        "enterRotate": true,
+        "nNext": true,
+        "rReset": true,
+        "mSoundToggle": true,
+        "solvedBannerNext": true
+      },
+      "responsive": {
+        "viewport": "390x844",
+        "noHorizontalOverflow": true,
+        "boardVisible": true,
+        "boardWidth": 262,
+        "innerWidth": 390
+      }
+    },
+    "noConsoleErrors": true,
+    "noExternalRequests": true,
+    "noHttpErrors": true
+  },
+  "screenshots": [
+    "screenshots/v0.2-level4-solved.png",
+    "screenshots/v0.2-level6-solved.png",
+    "screenshots/v0.1-level3-solved.png",
+    "screenshots/v0.2-mobile.png"
+  ],
+  "requests": 27,
+  "requestHosts": [
+    "127.0.0.1:56380"
+  ]
+}

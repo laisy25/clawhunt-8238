@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">回声灯塔标志</title>
+  <desc id="desc">深蓝圆角底色上，一座金色灯塔向两侧放出青色光束，下方是两道海浪。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#142545"/>
+      <stop offset="1" stop-color="#07101f"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="56" y1="48" x2="76" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe6ad"/>
+      <stop offset="1" stop-color="#f4a63f"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="64" y1="46" x2="8" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8ef3ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#8ef3ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamRight" x1="64" y1="46" x2="120" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd37d" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffd37d" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="30" cy="24" r="1.7" fill="#a9d6ff" opacity=".75"/>
+  <circle cx="101" cy="20" r="1.2" fill="#a9d6ff" opacity=".65"/>
+  <circle cx="95" cy="102" r="1.4" fill="#ffe0a3" opacity=".55"/>
+  <path d="M60 48 10 27l4 22 46 8z" fill="url(#beam)"/>
+  <path d="M68 48 118 27l-4 22-46 8z" fill="url(#beamRight)"/>
+  <path d="M19 108c12-8 23 6 35-1s22-7 34-1s17 6 24 1" fill="none" stroke="#5bd8ed" stroke-width="3.2" stroke-linecap="round" opacity=".72"/>
+  <path d="M27 118c10-6 18 4 28-1s18-5 28 0s14 4 20 0" fill="none" stroke="#2b9eb7" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+  <path d="M56 59h16l7 45H49z" fill="url(#tower)"/>
+  <path d="M54 72h20l1.6 10H52.4z" fill="#172c4d"/>
+  <path d="M51.2 89h25.6l1.2 8H50z" fill="#172c4d"/>
+  <rect x="52" y="50" width="24" height="9" rx="2.5" fill="#ffe9ba"/>
+  <rect x="56.5" y="52.5" width="15" height="4" rx="1.5" fill="#8ef3ff" filter="url(#soft)"/>
+  <path d="M55 50c0-8 6-12 9-14 3 2 9 6 9 14z" fill="#ffbf69"/>
+  <circle cx="64" cy="45" r="2.8" fill="#fff7dc"/>
+  <path d="M55 52h18" stroke="#2a3c5f" stroke-width="2" stroke-linecap="round"/>
+  <path d="M56 104h16" stroke="#07101f" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+</svg>

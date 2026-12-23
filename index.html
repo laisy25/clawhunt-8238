@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="回声灯塔交付索引：B3-01/03 可运行游戏工程，v0.1 与 v0.2 版本配对样例。">
+  <title>回声灯塔 · 交付索引</title>
+  <link rel="icon" href="v0.2/assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #050b17;
+      --panel: rgba(12, 25, 47, 0.82);
+      --line: rgba(142, 196, 255, 0.16);
+      --text: #f5f0e4;
+      --muted: #a4b4cb;
+      --dim: #6f83a0;
+      --amber: #ffbf69;
+      --cyan: #6fe7ff;
+      --sans: "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --display: "Iowan Old Style", "Palatino Linotype", "Songti SC", "SimSun", serif;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 70% 50% at 12% -5%, rgba(58, 97, 166, 0.36), transparent 62%),
+        radial-gradient(ellipse 50% 45% at 92% 12%, rgba(255, 170, 80, 0.12), transparent 62%),
+        radial-gradient(ellipse 70% 55% at 50% 110%, rgba(26, 129, 151, 0.18), transparent 65%),
+        var(--bg);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .page { width: min(1120px, 100%); margin: 0 auto; padding: 34px 24px 40px; }
+    .hero { display: flex; align-items: center; gap: 20px; margin-bottom: 26px; }
+    .hero img { width: 82px; height: 82px; border-radius: 26px; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45); flex: 0 0 auto; }
+    .eyebrow { margin: 0; color: #a8d8e8; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+    h1 { margin: 2px 0 4px; font-family: var(--display); font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.05; letter-spacing: 0.06em; }
+    .lead { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+    .badges li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(8, 18, 36, 0.6); color: #bdd0e8; font-size: 0.75rem; }
+    .badges li strong { color: var(--amber); font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { padding: 22px 22px 20px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(155deg, rgba(20, 39, 70, 0.8), rgba(8, 18, 36, 0.88)); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+    .card h2 { margin: 0 0 8px; font-family: var(--display); font-size: 1.35rem; letter-spacing: 0.03em; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 0.85rem; }
+    .card .tag { display: inline-block; margin-bottom: 10px; color: var(--cyan); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(17, 34, 61, 0.7); color: var(--text); font-size: 0.82rem; font-weight: 700; text-decoration: none; transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease; }
+    .button:hover { border-color: rgba(255, 211, 143, 0.5); background: rgba(37, 55, 84, 0.92); transform: translateY(-1px); }
+    .button--primary { border-color: rgba(255, 203, 121, 0.65); background: linear-gradient(135deg, #ffd58e, #f2a543); color: #1c1205; box-shadow: 0 8px 24px rgba(242, 165, 67, 0.2); }
+    .button--primary:hover { background: linear-gradient(135deg, #ffe0a5, #ffb455); }
+    .links { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 0.82rem; }
+    .links a { color: #c7d9ee; text-decoration-color: rgba(142, 196, 255, 0.35); text-underline-offset: 3px; }
+    .links a:hover { color: var(--amber); }
+    .note { margin: 14px 0 0; color: var(--dim); font-size: 0.76rem; }
+    .files { display: grid; gap: 6px; margin-top: 12px; font-family: var(--mono); font-size: 0.72rem; color: var(--dim); }
+    .files span strong { color: #a9d9e8; font-weight: 600; }
+    .footer { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 24px; color: var(--dim); font-size: 0.72rem; }
+    @media (max-width: 760px) {
+      .page { padding: 24px 14px 30px; }
+      .hero { align-items: flex-start; gap: 14px; }
+      .hero img { width: 62px; height: 62px; border-radius: 20px; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .card { padding: 18px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <img src="v0.2/assets/logo.svg" width="82" height="82" alt="回声灯塔标志">
+      <div>
+        <p class="eyebrow">B3-01/03 · RUNNABLE GAME ENGINEERING SAMPLE</p>
+        <h1>回声灯塔 · 交付索引</h1>
+        <p class="lead">同一项目、两个版本：v0.1 单色原型 → v0.2 冷暖双色完整版。原创、可离线运行、CC0 授权。</p>
+      </div>
+    </header>
+
+    <ul class="badges" aria-label="交付摘要">
+      <li>本单 <strong>1 套</strong></li>
+      <li><strong>2 个</strong>可运行版本</li>
+      <li><strong>6 个</strong>不同关卡规格 / 9 个关卡实例</li>
+      <li>运行时外部依赖 <strong>0</strong></li>
+      <li>授权 <strong>CC0 1.0</strong></li>
+    </ul>
+
+    <main class="grid">
+      <section class="card">
+        <span class="tag">PLAY · V0.2.0</span>
+        <h2>回声灯塔 v0.2 完整版</h2>
+        <p>6 关，8×7 至 9×8 棋盘；暖色与冷色信道必须匹配信标。支持鼠标、触屏、键盘操作、本机最佳步数、三星评价与 WebAudio 原创合成音效。</p>
+        <div class="actions">
+          <a class="button button--primary" href="v0.2/index.html">进入 v0.2</a>
+          <a class="button" href="v0.1/index.html">打开 v0.1 原型</a>
+          <a class="button" href="README.md">阅读 README</a>
+        </div>
+        <p class="note">v0.2 的前三关与 v0.1 保持同 ID、同几何、同最短步数；新增三关覆盖异色门控、交叉光路与三光源分流。</p>
+      </section>
+
+      <section class="card">
+        <span class="tag">PLAY · V0.1.0</span>
+        <h2>回声灯塔 v0.1 原型</h2>
+        <p>3 关，7×7 棋盘，单通道光束；只验证“旋转反光镜 → 光束反射 → 信标命中”的最小闭环。独立源码与样式，不依赖 v0.2 目录。</p>
+        <div class="actions">
+          <a class="button" href="v0.1/index.html">进入 v0.1</a>
+          <a class="button" href="docs/VERSION_PAIR.md">查看版本配对</a>
+        </div>
+        <p class="note">v0.1 不含键盘、存档与音效；这些是 v0.2 的增量，不是隐藏缺陷。</p>
+      </section>
+
+      <section class="card">
+        <span class="tag">DOCUMENTATION</span>
+        <h2>结构、设计、来源与验收</h2>
+        <ul class="links">
+          <li><a href="docs/DELIVERY_SPEC.md">交付结构与格式说明（目录树、编码、运行方式、修改边界）</a></li>
+          <li><a href="docs/DESIGN.md">设计资料（规则、反射表、关卡表、模块 API、数据流）</a></li>
+          <li><a href="docs/VERSION_PAIR.md">版本配对契约与评测探针</a></li>
+          <li><a href="docs/ACCEPTANCE.md">四条验收标准逐条对照与证据</a></li>
+          <li><a href="docs/PROVENANCE.md">来源、授权与合规登记</a></li>
+          <li><a href="CHANGELOG.md">版本历史 / Changelog</a> · <a href="LICENSE">LICENSE（CC0 1.0 全文）</a></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <span class="tag">QUANTITY · VERIFY · PACKAGE</span>
+        <h2>可供量与复核</h2>
+        <p><strong>本单 1 套；本单之后现货 0 套。</strong>同规格可追加 2 套（另单确认后 72 小时内），持续 2 套/周；不把计划产能当现货。</p>
+        <ul class="links">
+          <li><a href="inventory.json">inventory.json（机器可读可供量）</a></li>
+          <li><a href="verification/browser-smoke.json">browser-smoke.json（9 关逐关结果）</a></li>
+          <li><a href="verification/screenshots/v0.2-level4-solved.png">v0.2 第 4 关通关截图</a></li>
+          <li><a href="verification/screenshots/v0.2-level6-solved.png">v0.2 第 6 关通关截图</a></li>
+          <li><a href="verification/screenshots/v0.2-mobile.png">390×844 移动视口截图</a></li>
+          <li><a href="manifest.sha256">manifest.sha256（核心文件完整性）</a></li>
+        </ul>
+        <div class="files">
+          <span><strong>npm test</strong> · 规则、结构、来源、可读性检查</span>
+          <span><strong>npm run test:browser</strong> · 无头 Chrome 真实鼠标与键盘回归</span>
+          <span><strong>npm run test:all</strong> · 两者依次运行</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>回声灯塔 · v0.1.0 + v0.2.0 · 全部原创内容 CC0 1.0</span>
+      <span>无外部字体、图片、音频、框架或 CDN；运行时零网络请求</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="回声灯塔 v0.2：一款零依赖、可离线运行的原创浏览器光路解谜游戏。">
+  <title>回声灯塔 v0.2 · Echo Lighthouse</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#board">跳到棋盘</a>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="assets/logo.svg" width="72" height="72" alt="回声灯塔标志：金色灯塔与青色光束">
+      <div>
+        <p class="eyebrow">ORIGINAL PUZZLE KIT · v0.2</p>
+        <h1>回声灯塔</h1>
+        <p class="tagline">旋转镜面，把每束光送回它的信标。</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="ghost-button" id="soundToggle" type="button" aria-pressed="true">音效 开</button>
+      <button class="ghost-button" id="helpToggle" type="button" aria-expanded="true" aria-controls="helpCard">玩法</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-labelledby="levelTitle">
+      <div class="stage-head">
+        <div class="stage-copy">
+          <p class="eyebrow" id="levelIndex">关卡 01 / 06 · 单色教学</p>
+          <h2 id="levelTitle">初光</h2>
+          <p class="level-subtitle" id="levelSubtitle"></p>
+        </div>
+        <div class="stats" role="group" aria-label="当前关卡成绩">
+          <div class="stat">
+            <span>步数</span>
+            <strong id="moves">0</strong>
+            <small id="par">最短 1</small>
+          </div>
+          <div class="stat">
+            <span>信标</span>
+            <strong id="targets">0/1</strong>
+            <small>已点亮</small>
+          </div>
+          <div class="stat stat--stars">
+            <span>评价</span>
+            <div class="stars" id="stars" aria-label="尚未评级"></div>
+            <small id="bestLabel">最佳 —</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-shell">
+        <div class="board-frame">
+          <div class="board" id="board" role="application" tabindex="0"
+               aria-label="游戏棋盘。方向键移动选择，回车或空格旋转反光镜，R 重置本关。"></div>
+        </div>
+        <div class="solved-banner" id="solvedBanner" hidden>
+          <div>
+            <p class="eyebrow">航道接通</p>
+            <strong id="solvedTitle">第 1 关完成</strong>
+            <p id="solvedText"></p>
+          </div>
+          <button class="button button--primary" id="solvedNext" type="button">进入下一关</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="button" id="resetButton" type="button">重置本关 <kbd>R</kbd></button>
+        <div class="step-nav">
+          <button class="button" id="prevButton" type="button">上一关</button>
+          <button class="button button--primary" id="nextButton" type="button">下一关</button>
+        </div>
+      </div>
+      <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="sidebar" aria-label="关卡与说明">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>航道目录</h2>
+          <span id="levelCount">06</span>
+        </div>
+        <ol class="level-list" id="levelList"></ol>
+      </section>
+
+      <details class="panel help-panel" id="helpCard" open>
+        <summary>怎么玩</summary>
+        <ol class="help-list">
+          <li><span class="help-bullet">01</span><span>点击反光镜，或选中后按 <kbd>Enter</kbd>，每次旋转 90°。</span></li>
+          <li><span class="help-bullet">02</span><span>让每座信标亮起；光束颜色必须与信标颜色一致。</span></li>
+          <li><span class="help-bullet">03</span><span>步数越接近“最短步数”，评价越高；最少步数即可获得三星。</span></li>
+          <li><span class="help-bullet">04</span><span>方向键移动选择，<kbd>R</kbd> 重置，<kbd>N</kbd> 在通关后进入下一关。</span></li>
+        </ol>
+        <p class="help-note">两束光可以交叉，互不干扰。光束遇到墙、光源或信标会停止。</p>
+      </details>
+
+      <section class="panel legend-panel">
+        <h2>图例</h2>
+        <ul class="legend">
+          <li><span class="legend-swatch legend-swatch--amber"></span>暖色信道 / 信标</li>
+          <li><span class="legend-swatch legend-swatch--cyan"></span>冷色信道 / 信标</li>
+          <li><span class="legend-swatch legend-swatch--mirror"></span>可旋转反光镜（/ 与 \）</li>
+          <li><span class="legend-swatch legend-swatch--wall"></span>吸光墙</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>原创工程 · 无外部依赖 · 可离线运行</span>
+    <span>Echo Lighthouse v0.2.0 · CC0 1.0</span>
+  </footer>
+
+  <noscript>
+    <p class="noscript">本工程需要启用 JavaScript 才能运行棋盘。所有脚本均随包提供，不加载远程资源。</p>
+  </noscript>
+
+  <script src="src/core.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

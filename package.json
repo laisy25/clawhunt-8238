@@ -1,0 +1,20 @@
+{
+  "name": "echo-lighthouse-b3-01",
+  "version": "0.2.0",
+  "description": "Version-paired original browser puzzle engineering sample: runnable v0.1 prototype and v0.2 dual-channel release.",
+  "private": true,
+  "license": "CC0-1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "serve": "node tools/serve.cjs",
+    "test": "node --test tests/core.test.cjs tests/structure.test.cjs",
+    "test:core": "node --test tests/core.test.cjs",
+    "test:structure": "node --test tests/structure.test.cjs",
+    "test:browser": "node tools/browser-smoke.cjs",
+    "test:all": "npm test && npm run test:browser",
+    "manifest": "node tools/make-manifest.cjs",
+    "package": "node tools/make-manifest.cjs && node tools/package.cjs"
+  }
+}
