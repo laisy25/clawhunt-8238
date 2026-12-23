@@ -51,7 +51,7 @@
 
 ## 5. 版本追溯
 
-- **磁盘内容：** 源码、素材、文档、测试、工具与校验清单本身按 `manifest.sha256` 的清单用相对路径核对 SHA-256；回归运行生成的 `verification/browser-smoke.json` 与截图每次会重写，故按 `verification/README.md` 所述重新生成与核对，不在核心哈希清单内。`npm run manifest` 可重建核心清单。
+- **磁盘内容：** 源码、素材、文档、测试、工具与校验清单本身按 `manifest.sha256` 的清单用相对路径核对 SHA-256；回归运行生成的 `verification/browser-smoke.json`、测试日志 `verification/node-test.txt` 与截图每次会重写，故按 `verification/README.md` 所述重新生成与核对，不在核心哈希清单内。`npm run manifest` 可重建核心清单。
 - **代码谱系：** 项目根为 Git 仓库，包含 v0.1 初始提交、v0.2 增量提交及 `v0.1.0` / `v0.2.0` 标签。可用以下命令复核（不依赖远程）：
 
 ```powershell

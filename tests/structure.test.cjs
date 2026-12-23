@@ -53,7 +53,7 @@ test("required deliverable files are present with expected roles", () => {
     "docs/PROVENANCE.md", "docs/ACCEPTANCE.md",
     "tests/core.test.cjs", "tests/structure.test.cjs",
     "tools/serve.cjs", "tools/browser-smoke.cjs", "tools/make-manifest.cjs", "tools/package.cjs",
-    "verification/README.md", "verification/browser-smoke.json",
+    "verification/README.md", "verification/browser-smoke.json", "verification/node-test.txt",
     "verification/screenshots/v0.1-level3-solved.png",
     "verification/screenshots/v0.2-level4-solved.png",
     "verification/screenshots/v0.2-level6-solved.png",

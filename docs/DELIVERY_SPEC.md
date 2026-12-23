@@ -11,7 +11,7 @@
 - 可复现验证（`tests/`、`tools/`、`verification/`）；
 - 可供量清单（`inventory.json`）与文件校验清单（`manifest.sha256`）。
 
-`release/echo-lighthouse-b3-01.zip` 是上述目录的便捷压缩包，额外保留 `.git` 以便离线查看版本历史；不包含 `release/` 自身与临时 Chrome 配置目录。`.git/` 与临时目录不参与 `manifest.sha256`；由回归运行改写的 `verification/browser-smoke.json` 与 `verification/screenshots/` 也不参与哈希（`verification/README.md` 参与）。
+`release/echo-lighthouse-b3-01.zip` 是上述目录的便捷压缩包，额外保留 `.git` 以便离线查看版本历史；不包含 `release/` 自身与临时 Chrome 配置目录。`.git/` 与临时目录不参与 `manifest.sha256`；由运行改写的 `verification/browser-smoke.json`、`verification/node-test.txt` 与 `verification/screenshots/` 也不参与哈希（`verification/README.md` 参与）。
 
 ## 2. 文件树
 
@@ -167,6 +167,6 @@ npm run manifest -- --check
 npm run package       # 生成 release/echo-lighthouse-b3-01.zip
 ```
 
-`manifest.sha256` 不包含自身、`release/`、`.git/`、`verification/.chrome-smoke-*`，也不包含每次回归会改写的 `verification/browser-smoke.json` 与 `verification/screenshots/`；`verification/README.md` 与全部源码/文档/测试/工具均在清单内。文件集合或核心文件变化后应重新生成；结构测试会检查清单覆盖完整且哈希一致。
+`manifest.sha256` 不包含自身、`release/`、`.git/`、`verification/.chrome-smoke-*`，也不包含每次运行会改写的 `verification/browser-smoke.json`、`verification/node-test.txt` 与 `verification/screenshots/`；`verification/README.md` 与全部源码/文档/测试/工具均在清单内。文件集合或核心文件变化后应重新生成；结构测试会检查清单覆盖完整且哈希一致。
 
 压缩包内的 `.git` 带有提交与标签，可在解压目录直接运行 `git log --oneline --decorate`、`git tag --list` 查看版本历史；压缩包不包含自身，解压后可运行 `npm run package` 重新生成 `release/echo-lighthouse-b3-01.zip`。
