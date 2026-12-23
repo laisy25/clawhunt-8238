@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="回声灯塔 v0.1 原型：零依赖、可离线运行的单色光路解谜游戏。">
+  <title>回声灯塔 v0.1 原型 · Echo Lighthouse</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#board">跳到棋盘</a>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="assets/logo.svg" width="72" height="72" alt="回声灯塔标志：金色灯塔与青色光束">
+      <div>
+        <p class="eyebrow">ORIGINAL PROTOTYPE · v0.1</p>
+        <h1>回声灯塔</h1>
+        <p class="tagline">单色光束原型：旋转镜面，点亮信标。</p>
+      </div>
+    </div>
+    <span class="version-stamp">v0.1.0 PROTOTYPE</span>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-labelledby="levelTitle">
+      <div class="stage-head">
+        <div class="stage-copy">
+          <p class="eyebrow" id="levelIndex">关卡 01 / 03 · 单色原型</p>
+          <h2 id="levelTitle">初光</h2>
+          <p class="level-subtitle" id="levelSubtitle"></p>
+        </div>
+        <div class="stats" role="group" aria-label="当前关卡成绩">
+          <div class="stat">
+            <span>步数</span>
+            <strong id="moves">0</strong>
+            <small id="par">最短 1</small>
+          </div>
+          <div class="stat">
+            <span>信标</span>
+            <strong id="targets">0/1</strong>
+            <small>已点亮</small>
+          </div>
+          <div class="stat">
+            <span>版本</span>
+            <strong class="stat-word">0.1</strong>
+            <small>原型</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-shell">
+        <div class="board-frame">
+          <div class="board" id="board" role="img" aria-label="光路棋盘"></div>
+        </div>
+        <div class="solved-banner" id="solvedBanner" hidden>
+          <div>
+            <p class="eyebrow">航道接通</p>
+            <strong id="solvedTitle">第 1 关完成</strong>
+            <p id="solvedText"></p>
+          </div>
+          <button class="button button--primary" id="solvedNext" type="button">进入下一关</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="button" id="resetButton" type="button">重置本关</button>
+        <div class="step-nav">
+          <button class="button" id="prevButton" type="button">上一关</button>
+          <button class="button button--primary" id="nextButton" type="button">下一关</button>
+        </div>
+      </div>
+      <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="sidebar" aria-label="关卡与原型说明">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>原型关卡</h2>
+          <span id="levelCount">03</span>
+        </div>
+        <ol class="level-list" id="levelList"></ol>
+      </section>
+
+      <section class="panel">
+        <h2>原型说明</h2>
+        <p class="prototype-note">这一版只验证<strong>单色光束、可转反光镜与目标判定</strong>，共三关，全部为原创程序化关卡。</p>
+        <ul class="prototype-list">
+          <li>点击反光镜旋转 90°。</li>
+          <li>光束遇墙、光源或信标停止。</li>
+          <li>没有音效、存档与键盘操作；这些在 v0.2 加入。</li>
+        </ul>
+      </section>
+
+      <section class="panel legend-panel">
+        <h2>图例</h2>
+        <ul class="legend">
+          <li><span class="legend-swatch legend-swatch--amber"></span>光束 / 信标</li>
+          <li><span class="legend-swatch legend-swatch--mirror"></span>可旋转反光镜（/ 与 \）</li>
+          <li><span class="legend-swatch legend-swatch--wall"></span>吸光墙</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>原创原型 · 无外部依赖 · 可离线运行</span>
+    <span>Echo Lighthouse v0.1.0 · CC0 1.0</span>
+  </footer>
+
+  <noscript>
+    <p class="noscript">本工程需要启用 JavaScript 才能运行棋盘。所有脚本均随包提供，不加载远程资源。</p>
+  </noscript>
+
+  <script src="src/core.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
