@@ -25,6 +25,7 @@ project/
 ├─ inventory.json                本单内容与可供量
 ├─ manifest.sha256               核心交付文件 SHA-256
 ├─ .gitignore
+├─ .gitattributes                文本 LF 保护与二进制声明
 ├─ docs/
 │  ├─ ACCEPTANCE.md              验收标准逐条对应与证据
 │  ├─ DELIVERY_SPEC.md           本文件：结构、格式、运行方式

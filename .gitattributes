@@ -1,0 +1,4 @@
+# Keep text files LF in every checkout, including Windows with core.autocrlf=true.
+* text=auto eol=lf
+*.png binary
+*.zip binary

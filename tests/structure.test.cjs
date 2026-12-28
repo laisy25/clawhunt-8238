@@ -192,7 +192,7 @@ test("Git history includes both version tags and at least two commits", () => {
   assert.ok(tags.includes("v0.2.0"), "tag v0.2.0 exists");
   const commits = execFileSync("git", ["-C", ROOT, "rev-list", "--count", "HEAD"], { encoding: "utf8" }).trim();
   assert.ok(Number(commits) >= 2, "history contains v0.1 and v0.2 commits");
-  const status = execFileSync("git", ["-C", ROOT, "status", "--porcelain"], { encoding: "utf8" }).trim();
+  const status = execFileSync("git", ["-C", ROOT, "status", "--porcelain"], { encoding: "utf8" });
   const meaningfulStatus = status.split(/\r?\n/).filter(Boolean).map((line) => line.slice(3)).filter((file) => {
     if (file.startsWith("release/")) return false;
     if (file.startsWith("verification/") && !file.startsWith("verification/README.md")) return false;

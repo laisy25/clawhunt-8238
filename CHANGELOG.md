@@ -2,6 +2,14 @@
 
 本文件记录《回声灯塔》工程的可配对版本。版本号采用语义化版本；`.git` 中保留同一谱系的提交与标签。
 
+## delivery-r2 — 交付可复现性修正（2026-12-28）
+
+工程交付修订，游戏规则、关卡数据与界面代码不变：
+
+- 新增 `.gitattributes`（`* text=auto eol=lf`，PNG/ZIP 为二进制），Windows 默认 `core.autocrlf=true` 的克隆也保持 LF，不再因 CRLF 造成 `manifest.sha256` 与换行断言误报。
+- 修复结构测试解析 `git status --porcelain` 时对整段输出 `.trim()` 导致首行前导空格丢失的问题；在干净克隆中先运行 `npm run test:browser` 再运行 `npm test`，不再误报“tracked source/docs/tests/tools are committed”。
+- 重新生成核心文件 `manifest.sha256`；回归验证在 Windows、`core.autocrlf=true` 的克隆中完成。
+
 ## v0.2.0 — 双色信道与完整操作（2026-12-23）
 
 **定位：** 面向评测与游玩的完整版本；保留 v0.1 前三关的 ID、棋盘几何、镜子初始态与最短步数，同时新增冷暖双色规则。
